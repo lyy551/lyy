@@ -1,0 +1,1652 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+  background-size: 400% 400%;
+  animation: gradientShift 15s ease infinite;
+  min-height: 100vh;
+  color: #333;
+  overflow-x: hidden;
+}
+
+/* 动态渐变背景 */
+@keyframes gradientShift {
+  0% {
+    background-position: 0% 50%;
+  }
+  25% {
+    background-position: 50% 0%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  75% {
+    background-position: 50% 100%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+/* 飘浮爱心粒子容器 */
+.floating-hearts-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+/* 角落小宠物 */
+.pet-container {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  z-index: 100;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.pet-container:hover {
+  transform: scale(1.1);
+}
+
+.pet {
+  font-size: 3rem;
+  animation: petIdle 2s ease-in-out infinite;
+}
+
+@keyframes petIdle {
+  0%, 100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  25% {
+    transform: translateY(-5px) rotate(5deg);
+  }
+  75% {
+    transform: translateY(-5px) rotate(-5deg);
+  }
+}
+
+/* 撒娇动画 */
+.pet.pet-cute {
+  animation: petCute 0.5s ease-in-out;
+}
+
+@keyframes petCute {
+  0% { transform: scale(1); }
+  25% { transform: scale(1.2) rotate(10deg); }
+  50% { transform: scale(0.9) rotate(-10deg); }
+  75% { transform: scale(1.1) rotate(5deg); }
+  100% { transform: scale(1) rotate(0deg); }
+}
+
+/* 跳跃庆祝动画 */
+.pet.pet-celebrate {
+  animation: petCelebrate 0.6s ease-in-out infinite;
+}
+
+@keyframes petCelebrate {
+  0%, 100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  25% {
+    transform: translateY(-30px) rotate(10deg);
+  }
+  50% {
+    transform: translateY(-50px) rotate(-10deg);
+  }
+  75% {
+    transform: translateY(-30px) rotate(10deg);
+  }
+}
+
+/* 转圈动画 */
+.pet.pet-spin {
+  animation: petSpin 0.5s ease-in-out;
+}
+
+@keyframes petSpin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* 宠物气泡 */
+.pet-bubble {
+  position: absolute;
+  top: -30px;
+  right: 0;
+  background: white;
+  padding: 8px 12px;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  white-space: nowrap;
+}
+
+.pet-bubble.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.pet-bubble::before {
+  content: '';
+  position: absolute;
+  bottom: -8px;
+  right: 10px;
+  border-left: 8px solid transparent;
+  border-right: 8px solid transparent;
+  border-top: 8px solid white;
+}
+
+/* 飘浮爱心 */
+.floating-heart-bg {
+  position: absolute;
+  font-size: 1.5rem;
+  opacity: 0.3;
+  animation: floatUp 8s ease-in-out infinite;
+  bottom: -30px;
+}
+
+@keyframes floatUp {
+  0% {
+    transform: translateY(0) rotate(0deg) scale(1);
+    opacity: 0;
+  }
+  5% {
+    opacity: 0.3;
+  }
+  90% {
+    opacity: 0.3;
+  }
+  100% {
+    transform: translateY(calc(-100vh - 50px)) rotate(360deg) scale(0.5);
+    opacity: 0;
+  }
+}
+
+.container {
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 20px;
+  position: relative;
+  z-index: 1;
+}
+
+/* 头部样式 */
+.header {
+  text-align: center;
+  padding: 20px 0;
+}
+
+.welcome-message {
+  font-size: 1rem;
+  color: #ff8787;
+  margin-bottom: 10px;
+  font-weight: 500;
+}
+
+.title {
+  font-size: 2rem;
+  color: #ff6b6b;
+  margin-bottom: 8px;
+}
+
+.subtitle {
+  font-size: 1rem;
+  color: #ff8787;
+}
+
+/* 昵称输入弹窗 */
+.nickname-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.3s ease;
+}
+
+.nickname-modal-overlay.show {
+  opacity: 1;
+  visibility: visible;
+}
+
+.nickname-modal {
+  background: white;
+  border-radius: 20px;
+  padding: 30px;
+  width: 85%;
+  max-width: 350px;
+  text-align: center;
+  transform: scale(0.9);
+  transition: transform 0.3s ease;
+}
+
+.nickname-modal-overlay.show .nickname-modal {
+  transform: scale(1);
+}
+
+.modal-icon {
+  font-size: 3rem;
+  margin-bottom: 15px;
+}
+
+.modal-title {
+  font-size: 1.4rem;
+  color: #ff6b6b;
+  margin-bottom: 10px;
+}
+
+.modal-desc {
+  font-size: 0.9rem;
+  color: #666;
+  margin-bottom: 20px;
+}
+
+.nickname-input {
+  width: 100%;
+  padding: 12px 16px;
+  border: 2px solid #ffd9d9;
+  border-radius: 10px;
+  font-size: 1rem;
+  text-align: center;
+  outline: none;
+  transition: border-color 0.3s ease;
+}
+
+.nickname-input:focus {
+  border-color: #ff6b6b;
+}
+
+.nickname-input::placeholder {
+  color: #ccc;
+}
+
+.modal-buttons {
+  display: flex;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.modal-buttons .btn {
+  flex: 1;
+  padding: 12px;
+  border-radius: 10px;
+  font-size: 0.95rem;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #ff6b6b 0%, #ffa5a5 100%);
+  color: white;
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(255, 107, 107, 0.4);
+}
+
+.btn-secondary {
+  background: #f0f0f0;
+  color: #666;
+}
+
+.btn-secondary:hover {
+  background: #e0e0e0;
+}
+
+/* 连胜显示 */
+.streak-display {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 10px;
+  padding: 8px 16px;
+  background: linear-gradient(135deg, #fff5e6 0%, #ffe4cc 100%);
+  border-radius: 20px;
+  border: 2px solid #ffd700;
+}
+
+.streak-icon {
+  font-size: 1rem;
+}
+
+.streak-text {
+  font-size: 0.9rem;
+  color: #ff8c00;
+}
+
+.streak-count {
+  font-size: 1.2rem;
+  font-weight: bold;
+  color: #ff6b6b;
+}
+
+/* 难度选择区域 */
+.difficulty-section {
+  margin-top: 20px;
+}
+
+.section-title {
+  font-size: 1.2rem;
+  color: #ff6b6b;
+  margin-bottom: 15px;
+  text-align: center;
+}
+
+.difficulty-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 15px;
+}
+
+.difficulty-card {
+  background: white;
+  border-radius: 16px;
+  padding: 20px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border: 2px solid transparent;
+  position: relative;
+}
+
+.difficulty-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 30px rgba(255, 107, 107, 0.2);
+}
+
+.difficulty-icon {
+  font-size: 2.5rem;
+  margin-bottom: 10px;
+}
+
+.difficulty-name {
+  font-size: 1.1rem;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 5px;
+}
+
+.difficulty-desc {
+  font-size: 0.85rem;
+  color: #666;
+  margin-bottom: 10px;
+}
+
+.difficulty-info {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  font-size: 0.75rem;
+  color: #999;
+}
+
+.best-record {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  margin-top: 10px;
+  padding: 6px 12px;
+  background: linear-gradient(135deg, #ff6b6b 0%, #ffa500 100%);
+  border-radius: 15px;
+  font-size: 0.8rem;
+  color: white;
+}
+
+.record-label {
+  opacity: 0.9;
+}
+
+.record-value {
+  font-weight: bold;
+  font-size: 0.9rem;
+}
+
+.difficulty-info span {
+  background: #f8f9fa;
+  padding: 4px 10px;
+  border-radius: 10px;
+}
+
+.progress-badge {
+  position: absolute;
+  top: -10px;
+  right: -10px;
+  background: linear-gradient(135deg, #ff6b6b 0%, #ffa500 100%);
+  color: white;
+  padding: 4px 12px;
+  border-radius: 12px;
+  font-size: 0.7rem;
+}
+
+/* 游戏玩法说明 */
+.how-to-play {
+  margin-top: 30px;
+  background: rgba(255, 255, 255, 0.8);
+  border-radius: 12px;
+  padding: 15px;
+  text-align: center;
+}
+
+.how-to-play h3 {
+  color: #ff6b6b;
+  margin-bottom: 8px;
+}
+
+.how-to-play p {
+  color: #666;
+  font-size: 0.9rem;
+}
+
+/* 页脚 */
+.footer {
+  text-align: center;
+  margin-top: 30px;
+  color: #999;
+  font-size: 0.85rem;
+}
+
+/* 每日治愈心语卡片 */
+.daily-quote-card {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  width: 85%;
+  max-width: 400px;
+  margin: 20px auto;
+  padding: 20px;
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-radius: 16px;
+  box-shadow: 0 4px 20px rgba(255, 107, 107, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  opacity: 0;
+  transform: translateY(20px);
+  animation: fadeInUp 0.6s ease forwards;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.daily-quote-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 30px rgba(255, 107, 107, 0.25);
+}
+
+@keyframes fadeInUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.quote-icon {
+  font-size: 2rem;
+  flex-shrink: 0;
+}
+
+.quote-content {
+  flex: 1;
+  font-size: 0.95rem;
+  color: #555;
+  line-height: 1.6;
+  transition: opacity 0.3s ease;
+}
+
+.quote-content.fade-out {
+  opacity: 0;
+}
+
+.quote-actions {
+  display: flex;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.quote-action-btn {
+  background: transparent;
+  border: none;
+  font-size: 1.2rem;
+  cursor: pointer;
+  padding: 5px;
+  border-radius: 50%;
+  transition: all 0.2s ease;
+  opacity: 0.6;
+}
+
+.quote-action-btn:hover {
+  opacity: 1;
+  background: rgba(255, 107, 107, 0.1);
+  transform: scale(1.1);
+}
+
+.quote-action-btn:active {
+  transform: scale(0.95);
+}
+
+/* 收藏按钮样式 */
+.favorites-btn {
+  display: block;
+  margin: 15px auto;
+  padding: 10px 20px;
+  background: linear-gradient(135deg, #ff6b6b 0%, #ffa5a5 100%);
+  color: white;
+  border: none;
+  border-radius: 20px;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(255, 107, 107, 0.3);
+}
+
+.favorites-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(255, 107, 107, 0.4);
+}
+
+/* 收藏列表弹窗 */
+.favorites-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.3s ease;
+}
+
+.favorites-modal-overlay.show {
+  opacity: 1;
+  visibility: visible;
+}
+
+.favorites-modal {
+  background: white;
+  border-radius: 20px;
+  width: 85%;
+  max-width: 400px;
+  max-height: 70vh;
+  display: flex;
+  flex-direction: column;
+  transform: scale(0.9);
+  transition: transform 0.3s ease;
+}
+
+.favorites-modal-overlay.show .favorites-modal {
+  transform: scale(1);
+}
+
+.favorites-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.favorites-header h3 {
+  color: #ff6b6b;
+  font-size: 1.2rem;
+  margin: 0;
+}
+
+.close-btn {
+  background: transparent;
+  border: none;
+  font-size: 1.5rem;
+  color: #999;
+  cursor: pointer;
+  padding: 0;
+  width: 30px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  transition: all 0.2s ease;
+}
+
+.close-btn:hover {
+  background: #f0f0f0;
+  color: #333;
+}
+
+.favorites-list {
+  flex: 1;
+  overflow-y: auto;
+  padding: 15px;
+  max-height: calc(70vh - 70px);
+}
+
+.favorite-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 15px;
+  background: #fff9f9;
+  border-radius: 12px;
+  margin-bottom: 10px;
+  animation: fadeInUp 0.3s ease forwards;
+}
+
+.favorite-item:last-child {
+  margin-bottom: 0;
+}
+
+.favorite-text {
+  flex: 1;
+  font-size: 0.95rem;
+  color: #555;
+  line-height: 1.5;
+}
+
+.favorite-delete {
+  background: transparent;
+  border: none;
+  font-size: 1rem;
+  cursor: pointer;
+  padding: 5px;
+  opacity: 0.5;
+  transition: all 0.2s ease;
+}
+
+.favorite-delete:hover {
+  opacity: 1;
+  transform: scale(1.2);
+}
+
+.empty-favorites {
+  text-align: center;
+  padding: 40px 20px;
+  color: #999;
+}
+
+.empty-favorites-icon {
+  font-size: 3rem;
+  margin-bottom: 15px;
+}
+
+.empty-favorites-text {
+  font-size: 0.95rem;
+}
+
+/* ==================== 游戏页面样式 ==================== */
+
+.game-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 0;
+}
+
+.back-btn,
+.sound-btn {
+  background: rgba(255, 255, 255, 0.9);
+  border: none;
+  padding: 10px 15px;
+  border-radius: 10px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.back-btn:hover,
+.sound-btn:hover {
+  background: white;
+  transform: scale(1.05);
+}
+
+.game-title {
+  font-size: 1.3rem;
+  color: #ff6b6b;
+  font-weight: bold;
+}
+
+.difficulty-badge {
+  background: linear-gradient(135deg, #ff6b6b 0%, #ffa500 100%);
+  color: white;
+  padding: 8px 20px;
+  border-radius: 20px;
+  text-align: center;
+  margin-bottom: 20px;
+  font-size: 0.9rem;
+}
+
+/* 卡片容器 */
+.cards-container {
+  display: grid;
+  gap: 8px;
+  padding: 12px;
+  background: rgba(255, 255, 255, 0.7);
+  border-radius: 16px;
+  min-height: 320px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.cards-container.easy {
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.cards-container.normal,
+.cards-container.timed {
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.cards-container.hard {
+  grid-template-columns: repeat(4, 1fr);
+}
+
+@media (min-width: 480px) {
+  .cards-container {
+    max-width: 560px;
+    margin: 0 auto;
+  }
+
+  .cards-container.easy {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .cards-container.normal,
+  .cards-container.timed {
+    grid-template-columns: repeat(6, 1fr);
+  }
+
+  .cards-container.hard {
+    grid-template-columns: repeat(8, 1fr);
+  }
+}
+
+/* 卡片样式 */
+.card-wrapper {
+  width: 100%;
+  padding-bottom: 100%;
+  position: relative;
+  min-height: 50px;
+}
+
+.card {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  top: 0;
+  left: 0;
+  cursor: pointer;
+}
+
+.card-front,
+.card-back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 0.3s ease;
+}
+
+.card-back {
+  color: white;
+  z-index: 2;
+  font-size: 1.8rem;
+}
+
+/* 卡片背面样式1 - 经典粉橙渐变 */
+.card-back-1 {
+  background: linear-gradient(135deg, #ff6b6b 0%, #ffa500 100%);
+}
+
+.card-back-1::before {
+  content: '💕';
+  font-size: 2rem;
+  animation: float 2s ease-in-out infinite;
+}
+
+/* 卡片背面样式2 - 紫色梦幻 */
+.card-back-2 {
+  background: linear-gradient(135deg, #a855f7 0%, #ec4899 100%);
+}
+
+.card-back-2::before {
+  content: '💜';
+  font-size: 2rem;
+  animation: pulse 1.5s ease-in-out infinite;
+}
+
+/* 卡片背面样式3 - 蓝色星空 */
+.card-back-3 {
+  background: linear-gradient(135deg, #3b82f6 0%, #06b6d4 100%);
+}
+
+.card-back-3::before {
+  content: '⭐';
+  font-size: 2rem;
+  animation: twinkle 1s ease-in-out infinite;
+}
+
+/* 卡片背面样式4 - 绿色清新 */
+.card-back-4 {
+  background: linear-gradient(135deg, #22c55e 0%, #14b8a6 100%);
+}
+
+.card-back-4::before {
+  content: '🌿';
+  font-size: 2rem;
+  animation: sway 2s ease-in-out infinite;
+}
+
+/* 卡片背面样式5 - 粉色樱花 */
+.card-back-5 {
+  background: linear-gradient(135deg, #f472b6 0%, #fb7185 100%);
+}
+
+.card-back-5::before {
+  content: '🌸';
+  font-size: 2rem;
+  animation: floatUp 3s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-5px) rotate(5deg); }
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.1); opacity: 0.8; }
+}
+
+@keyframes twinkle {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(1.2); }
+}
+
+@keyframes sway {
+  0%, 100% { transform: rotate(-5deg); }
+  50% { transform: rotate(5deg); }
+}
+
+@keyframes floatUp {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+.card-front {
+  background: white;
+  z-index: 1;
+  opacity: 0;
+}
+
+.card.flipped .card-back {
+  opacity: 0;
+  z-index: 1;
+}
+
+.card.flipped .card-front {
+  opacity: 1;
+  z-index: 2;
+}
+
+.card.matched .card-front {
+  background: linear-gradient(135deg, #98fb98 0%, #90ee90 100%);
+}
+
+.card-emoji {
+  font-size: 1.5rem;
+  color: #ff6b6b;
+}
+
+.card.matched .card-emoji {
+  color: #228b22;
+}
+
+.card-text {
+  font-size: 0.6rem;
+  color: #ff6b6b;
+  margin-top: 2px;
+  text-align: center;
+}
+
+.card.matched .card-text {
+  color: #228b22;
+}
+
+.card.matched .card-back {
+  background: linear-gradient(135deg, #98fb98 0%, #90ee90 100%);
+  animation: matchPulse 0.5s ease;
+}
+
+@keyframes matchPulse {
+  0%, 100% {
+    transform: rotateY(180deg) scale(1);
+  }
+  50% {
+    transform: rotateY(180deg) scale(1.1);
+  }
+}
+
+/* 游戏统计 */
+.game-stats {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  margin-top: 20px;
+  flex-wrap: wrap;
+}
+
+.stat-box {
+  background: rgba(255, 255, 255, 0.9);
+  border-radius: 12px;
+  padding: 12px 15px;
+  text-align: center;
+  min-width: 80px;
+}
+
+.stat-icon {
+  font-size: 1.2rem;
+  margin-bottom: 4px;
+}
+
+.stat-label {
+  font-size: 0.75rem;
+  color: #999;
+  margin-bottom: 4px;
+}
+
+.stat-value {
+  font-size: 1.2rem;
+  font-weight: bold;
+  color: #ff6b6b;
+}
+
+/* 重新开始按钮 */
+.restart-section {
+  text-align: center;
+  margin-top: 20px;
+}
+
+/* ==================== 连击系统样式 ==================== */
+
+.combo-section {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  margin-bottom: 15px;
+  padding: 10px;
+  background: rgba(255, 255, 255, 0.8);
+  border-radius: 15px;
+}
+
+.combo-display {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 8px 15px;
+  background: linear-gradient(135deg, #ff6b6b 0%, #ffa500 100%);
+  border-radius: 20px;
+  transition: all 0.3s ease;
+}
+
+.combo-icon {
+  font-size: 1.5rem;
+  animation: heartbeat 1s ease infinite;
+}
+
+.combo-text {
+  color: white;
+  font-weight: bold;
+  font-size: 1.2rem;
+}
+
+#combo-count {
+  font-size: 1.5rem;
+}
+
+.combo-hint {
+  font-size: 0.85rem;
+  color: #ff6b6b;
+  font-weight: 500;
+  background: rgba(255, 107, 107, 0.1);
+  padding: 5px 12px;
+  border-radius: 15px;
+}
+
+.combo-pulse {
+  animation: comboPulse 0.3s ease;
+}
+
+@keyframes comboPulse {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.2);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes heartbeat {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.1);
+  }
+}
+
+.combo-break {
+  animation: comboBreak 0.5s ease;
+}
+
+@keyframes comboBreak {
+  0% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.3);
+    opacity: 0.5;
+  }
+  100% {
+    transform: scale(0.8);
+    opacity: 1;
+  }
+}
+
+/* 飘浮爱心特效 */
+.floating-heart {
+  position: absolute;
+  font-size: 1.5rem;
+  animation: floatUp 1s ease-out forwards;
+  pointer-events: none;
+  z-index: 100;
+}
+
+@keyframes floatUp {
+  0% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-100px) scale(0.5);
+  }
+}
+
+/* 爱心透视效果 */
+.card-wrapper.xray-reveal .card-front {
+  opacity: 1 !important;
+  z-index: 10 !important;
+  animation: xrayGlow 0.5s ease infinite;
+}
+
+@keyframes xrayGlow {
+  0%, 100% {
+    box-shadow: 0 0 10px rgba(255, 107, 107, 0.5);
+  }
+  50% {
+    box-shadow: 0 0 30px rgba(255, 107, 107, 0.8);
+  }
+}
+
+.card-wrapper.xray-reveal .card-back {
+  opacity: 0 !important;
+}
+
+/* 透视技能激活时的全局效果 */
+.cards-container.xray-active {
+  animation: xrayPulse 0.5s ease infinite;
+}
+
+@keyframes xrayPulse {
+  0%, 100% {
+    box-shadow: 0 0 20px rgba(255, 107, 107, 0.3);
+  }
+  50% {
+    box-shadow: 0 0 40px rgba(255, 107, 107, 0.6);
+  }
+}
+
+.btn {
+  padding: 12px 30px;
+  border: none;
+  border-radius: 25px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-weight: bold;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #ff6b6b 0%, #ffa500 100%);
+  color: white;
+}
+
+.btn-primary:hover {
+  transform: scale(1.05);
+  box-shadow: 0 5px 20px rgba(255, 107, 107, 0.4);
+}
+
+.btn-secondary {
+  background: rgba(255, 255, 255, 0.9);
+  color: #ff6b6b;
+}
+
+.btn-secondary:hover {
+  background: white;
+  transform: scale(1.05);
+}
+
+/* 结果弹窗 */
+.result-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+  overflow: hidden;
+}
+
+.result-modal {
+  background: white;
+  border-radius: 20px;
+  padding: 30px;
+  text-align: center;
+  max-width: 90%;
+  width: 350px;
+  position: relative;
+}
+
+/* 新记录通知 */
+.record-notification {
+  background: linear-gradient(135deg, #ff6b6b 0%, #ffa500 100%);
+  border-radius: 15px;
+  padding: 10px 20px;
+  margin-bottom: 15px;
+  animation: recordPulse 0.5s ease-out;
+}
+
+.record-text {
+  color: white;
+  font-size: 1rem;
+  font-weight: bold;
+}
+
+@keyframes recordPulse {
+  0% {
+    transform: scale(0.5);
+    opacity: 0;
+  }
+  50% {
+    transform: scale(1.1);
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* 庆祝彩纸效果 */
+.confetti {
+  position: absolute;
+  top: -20px;
+  font-size: 1.5rem;
+  animation: confettiFall 2s ease-in forwards;
+  pointer-events: none;
+}
+
+@keyframes confettiFall {
+  0% {
+    transform: translateY(0) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(400px) rotate(720deg);
+    opacity: 0;
+  }
+}
+
+.result-icon {
+  font-size: 4rem;
+  margin-bottom: 15px;
+}
+
+.result-title {
+  font-size: 1.5rem;
+  color: #ff6b6b;
+  margin-bottom: 10px;
+}
+
+.result-message {
+  color: #666;
+  margin-bottom: 20px;
+}
+
+.result-stats {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  margin-bottom: 20px;
+}
+
+.stat-item .stat-value {
+  font-size: 2rem;
+}
+
+.stat-item .stat-label {
+  font-size: 0.8rem;
+}
+
+.result-buttons {
+  display: flex;
+  gap: 15px;
+  justify-content: center;
+}
+
+/* 成就弹窗 */
+.achievements-modal {
+  background: white;
+  border-radius: 20px;
+  padding: 20px;
+  max-width: 90%;
+  width: 350px;
+  max-height: 80vh;
+  overflow-y: auto;
+}
+
+.achievements-modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.achievements-modal-header h2 {
+  color: #ff6b6b;
+}
+
+.close-btn {
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  cursor: pointer;
+  color: #999;
+}
+
+.close-btn:hover {
+  color: #333;
+}
+
+.achievements-list {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.achievement-item {
+  display: flex;
+  align-items: center;
+  padding: 12px;
+  background: #f8f9fa;
+  border-radius: 12px;
+}
+
+.achievement-icon {
+  font-size: 2rem;
+  margin-right: 15px;
+}
+
+.achievement-info {
+  flex: 1;
+}
+
+.achievement-name {
+  font-weight: bold;
+  color: #333;
+}
+
+.achievement-desc {
+  font-size: 0.8rem;
+  color: #666;
+}
+
+.achievement-check {
+  color: #ffd700;
+  font-size: 1.5rem;
+  font-weight: bold;
+}
+
+.achievement-lock {
+  color: #ccc;
+  font-size: 1.2rem;
+}
+
+.achievements-footer {
+  text-align: center;
+  margin-top: 20px;
+}
+
+/* 成就解锁动画 */
+@keyframes achievementUnlock {
+  0% {
+    opacity: 0;
+    transform: translateY(-20px) scale(0.8);
+  }
+  50% {
+    transform: translateY(10px) scale(1.05);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.achievement-item.just-unlocked {
+  animation: achievementUnlock 0.8s ease;
+}
+
+/* 新获得成就展示 */
+.new-achievements {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  margin-top: 15px;
+}
+
+.new-achievements .achievement-item {
+  flex-direction: column;
+  padding: 15px;
+}
+
+.new-achievements .achievement-icon {
+  margin-right: 0;
+  margin-bottom: 8px;
+}
+
+.achievements-title {
+  margin-top: 20px;
+  color: #ffd700;
+  font-weight: bold;
+}
+
+/* 庆祝粒子效果 */
+.particles-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 999;
+}
+
+.particle {
+  position: absolute;
+  font-size: 1.5rem;
+  animation: particleFloat 3s ease-out forwards;
+}
+
+@keyframes particleFloat {
+  0% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-100vh) scale(0.5);
+  }
+}
+
+/* 爱心花瓣飘落效果 */
+.heart-petal {
+  position: absolute;
+  top: -30px;
+  animation: heartRain linear forwards;
+  pointer-events: none;
+}
+
+@keyframes heartRain {
+  0% {
+    opacity: 1;
+    transform: translateY(0) rotate(0deg) translateX(0);
+  }
+  25% {
+    transform: translateY(25vh) rotate(90deg) translateX(30px);
+  }
+  50% {
+    transform: translateY(50vh) rotate(180deg) translateX(-20px);
+    opacity: 0.9;
+  }
+  75% {
+    transform: translateY(75vh) rotate(270deg) translateX(25px);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(100vh) rotate(360deg) translateX(-10px);
+  }
+}
+
+/* ==================== 计时挑战模式样式 ==================== */
+
+/* 计时挑战卡片样式 */
+.timed-card {
+  background: linear-gradient(135deg, #fff5e6 0%, #ffe4cc 100%);
+  border: 2px solid #ff9500;
+}
+
+.timed-card:hover {
+  box-shadow: 0 12px 35px rgba(255, 149, 0, 0.3);
+}
+
+.timed-badge {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: linear-gradient(135deg, #ff9500 0%, #ff6b00 100%);
+  color: white;
+  padding: 4px 12px;
+  border-radius: 12px;
+  font-size: 0.75rem;
+}
+
+/* 计时器警告样式 */
+/* 30秒警告 - 橙色 */
+.time-warning {
+  color: #ff8c00 !important; /* 橙色 */
+}
+
+/* 10秒危险 - 红色闪烁 */
+.time-danger {
+  color: #ff4444 !important; /* 红色 */
+  animation: timeBlink 0.5s ease-in-out infinite;
+  text-shadow: 0 0 10px rgba(255, 68, 68, 0.8);
+}
+
+@keyframes timeBlink {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.5;
+    transform: scale(1.05);
+  }
+}
+
+/* 连胜里程碑祝贺弹窗 */
+.milestone-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 200;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+.milestone-overlay.show {
+  opacity: 1;
+}
+
+.milestone-modal {
+  background: linear-gradient(135deg, #ff6b6b 0%, #ffa500 100%);
+  border-radius: 20px;
+  padding: 30px 40px;
+  text-align: center;
+  transform: scale(0.5);
+  transition: transform 0.3s ease;
+  box-shadow: 0 20px 60px rgba(255, 107, 107, 0.4);
+}
+
+.milestone-overlay.show .milestone-modal {
+  transform: scale(1);
+}
+
+.milestone-emoji {
+  font-size: 4rem;
+  margin-bottom: 15px;
+  animation: bounce 0.5s ease infinite alternate;
+}
+
+.milestone-message {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: white;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+}
+
+@keyframes bounce {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-10px);
+  }
+}
+
+/* 提示按钮样式 */
+.hint-box {
+  background: linear-gradient(135deg, #fff9e6 0%, #fff5cc 100%);
+  border: 2px solid #ffd700;
+  padding: 10px 15px;
+}
+
+.hint-btn {
+  background: linear-gradient(135deg, #ffd700 0%, #ffb800 100%);
+  border: none;
+  padding: 10px 20px;
+  border-radius: 20px;
+  font-size: 0.9rem;
+  color: #8b4513;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-weight: bold;
+}
+
+.hint-btn:hover {
+  transform: scale(1.05);
+  box-shadow: 0 4px 15px rgba(255, 215, 0, 0.4);
+}
+
+.hint-btn:active {
+  transform: scale(0.95);
+}
+
+.hint-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* 提示发光效果 */
+.card-wrapper.hint-glow .card-front {
+  animation: hintGlow 1.5s ease-in-out;
+}
+
+@keyframes hintGlow {
+  0% {
+    box-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+  }
+  50% {
+    box-shadow: 0 0 30px rgba(255, 215, 0, 0.8), 0 0 50px rgba(255, 215, 0, 0.5);
+  }
+  100% {
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  }
+}
+
+/* 计时模式特殊样式 */
+.timer-box {
+  background: linear-gradient(135deg, #fff5e6 0%, #ffe4cc 100%);
+  border: 2px solid #ff9500;
+}
+
+.timer-box .stat-value {
+  color: #ff9500;
+}
+
+/* 响应式适配 */
+@media (max-width: 480px) {
+  .game-stats {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .stat-box {
+    min-width: 80px;
+    padding: 8px 12px;
+  }
+
+  .timer-box,
+  .hint-box {
+    width: 100%;
+  }
+
+  .hint-btn {
+    width: 100%;
+  }
+}
